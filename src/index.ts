@@ -49,7 +49,7 @@ async function event(request: Request, env: Env, id: string) {
 }
 
 async function route(request: Request, env: Env) {
-  const { pathname } = new URL(request.url);
+  const { pathname, searchParams } = new URL(request.url);
   const method = request.method;
   if (pathname === '/v1/health') {
     return method === 'GET' || method === 'HEAD'
@@ -71,6 +71,7 @@ async function route(request: Request, env: Env) {
   if (counter?.[2] === 'events') return event(request, env, counter[1]);
 
   if (method !== 'GET' && method !== 'HEAD') return problem(405, 'method_not_allowed', { allow: 'GET, HEAD' });
+  const theme = searchParams.get('theme');
   if (tracking) {
     const [, id, key] = tracking;
     const digest = await hash(key);
@@ -78,18 +79,18 @@ async function route(request: Request, env: Env) {
       const current = await env.DB.prepare(`
         SELECT ${publicFields} FROM counters WHERE id = ? AND key_hash = ? AND mode = 'badge' AND active = 1
       `).bind(id, digest).first<Counter>();
-      return current ? badge(current.label, current.value) : notFound();
+      return current ? badge(current.label, current.value, { theme }) : notFound();
     }
     const { success } = await env.REQUEST_LIMIT.limit({ key: 'write:' + id + ':' + digest });
     if (!success) return rateLimited();
     const { counter: current, recorded } = await record(env, id, digest, 'badge', null);
-    return current ? badge(current.label, current.value, recorded) : notFound();
+    return current ? badge(current.label, current.value, { theme, recorded }) : notFound();
   }
 
   if (!counter) return notFound();
   const current = await env.DB.prepare(`SELECT ${publicFields} FROM counters WHERE id = ?`)
     .bind(counter[1]).first<Counter>();
-  if (counter[2]) return current ? badge(current.label, current.value) : notFound();
+  if (counter[2]) return current ? badge(current.label, current.value, { theme }) : notFound();
   return current ? json(current, 200, readCors) : problem(404, 'not_found', readCors);
 }
 

@@ -72,6 +72,8 @@ Paste the returned `trackingBadgeUrl` into your GitHub profile README:
 ![Profile views](TRACKING_BADGE_URL)
 ```
 
+The default badge is dark green on light pages and light outlined on dark pages when the embedding page exposes its color scheme to the image. Add `?theme=dark` to pin dark green or `?theme=light` to pin light outlined. Both the tracking and read-only badge URLs accept these options, and each variant uses the same counter.
+
 The tracking URL is intentionally visible wherever the badge is embedded. The read-only `badgeUrl` displays the same counter without adding a view. GitHub can cache both image URLs and therefore control when a fresh total appears on your profile. Open the public JSON `readUrl` to see the stored total directly. [GitHub Camo documentation](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-anonymized-urls)
 
 ## Count portfolio clicks and page loads

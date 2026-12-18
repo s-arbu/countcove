@@ -2,7 +2,7 @@
   <img src="./public/mark.svg" width="72" height="72" alt="">
   <h1>CountCove</h1>
   <p><strong>A small counting API for GitHub profiles and personal websites.</strong></p>
-  <img src="./docs/badge-preview.svg" width="195" height="24" alt="Example CountCove badge showing 1,284 profile views">
+  <img src="./docs/badge-preview.svg" width="206" height="32" alt="Example CountCove badge showing 1,284 profile views">
   <p>
     <a href="./docs/SETUP.md">Get started</a> ·
     <a href="./docs/SETUP.md#api-reference">API reference</a> ·
@@ -28,7 +28,7 @@ Create a badge counter and use its tracking URL in your profile README:
 ![Profile views](TRACKING_BADGE_URL)
 ```
 
-The badge above is a static preview. The [setup guide](./docs/SETUP.md#add-a-github-profile-badge) walks through creating and testing your own badge.
+The badge above is a static preview. The SVG adapts to the surrounding color scheme. You can also pin the dark green or light outlined appearance in the URL. [Badge setup and appearance options](./docs/SETUP.md#add-a-github-profile-badge)
 
 ## How counting works
 

@@ -1,8 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="195" height="24" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="32" viewBox="0 0 206 32" class="auto" role="img">
 <title>Profile views: 1,284</title>
-<rect width="195" height="24" rx="5" fill="#143630"/>
-<path d="M137 0H190q5 0 5 5v14q0 5-5 5H137z" fill="#bcead3"/>
-<g font-family="system-ui,sans-serif" font-size="12" font-weight="600" text-anchor="middle">
-<text x="68.5" y="16" fill="#fff">Profile views</text>
-<text x="166" y="16" fill="#143630">1,284</text>
+<style>
+svg { --surface:#143630;--border:#638778;--chip:#265347;--mark:#c8f3de;--label:#dbebe3;--value:#f8fffb }
+svg.light { --surface:#f5faf7;--border:#718d81;--chip:#dcefe5;--mark:#24604a;--label:#3e574d;--value:#143630 }
+@media (prefers-color-scheme: dark) { svg.auto { --surface:#f5faf7;--border:#718d81;--chip:#dcefe5;--mark:#24604a;--label:#3e574d;--value:#143630 } }
+.frame { fill: var(--surface); stroke: var(--border) }
+.chip { fill: var(--chip) }
+.mark { stroke: var(--mark) }
+.divider { stroke: var(--border) }
+.label { fill: var(--label) }
+.value { fill: var(--value); font-variant-numeric: tabular-nums }
+</style>
+<rect class="frame" x=".5" y=".5" width="205" height="31" rx="11"/>
+<rect class="chip" x="7" y="6" width="20" height="20" rx="6"/>
+<path class="mark" d="M16 14v20m8-20v20m8-20v20M12 30l24-12" transform="translate(7 6) scale(.416667)" fill="none" stroke-width="2.7" stroke-linecap="round"/>
+<path class="divider" d="M141.5 9v14"/>
+<g font-family="system-ui,sans-serif">
+<text class="label" x="35" y="20" font-size="12" font-weight="500">Profile views</text>
+<text class="value" x="195" y="21" font-size="14" font-weight="650" text-anchor="end">1,284</text>
 </g></svg>

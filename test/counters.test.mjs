@@ -64,6 +64,23 @@ test('read-only badges and HEAD never increment the counter', async (t) => {
   assert.equal('writeKey' in read, false);
 });
 
+test('badge styles share one counter and the original URL adapts to the color scheme', async (t) => {
+  const { request } = fixture(t);
+  const { id, writeKey } = await create(request, { dailyLimit: 2 });
+  const read = '/v1/counters/' + id;
+  const tracking = '/b/' + id + '/' + writeKey + '.svg';
+  const automatic = await request(tracking);
+  assert.match(automatic.headers.get('content-security-policy'), /style-src 'unsafe-inline'/);
+  assert.match(await automatic.text(), /@media \(prefers-color-scheme: dark\)/);
+  const forced = await request(tracking + '?theme=light');
+  assert.match(await forced.text(), /class="light"/);
+  const capped = await request(tracking + '?theme=dark');
+  assert.equal(capped.headers.get('x-countcove-recorded'), '0');
+  assert.match(await capped.text(), /class="dark"/);
+  assert.match(await (await request(read + '/badge.svg?theme=unknown')).text(), /class="auto"/);
+  assert.equal((await (await request(read)).json()).value, 2);
+});
+
 test('browser events count only with the issued key and configured origin', async (t) => {
   const { request } = fixture(t);
   const { id, writeKey } = await create(request, { mode: 'browser', origin });

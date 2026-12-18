@@ -57,25 +57,47 @@ export async function readObject(request: Request): Promise<Record<string, unkno
   }
 }
 
-export function badge(label: string, value: number, recorded?: boolean): Response {
+export function badge(
+  label: string,
+  value: number,
+  { theme, recorded }: { theme?: string | null; recorded?: boolean } = {},
+): Response {
   const safeLabel = label.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const total = new Intl.NumberFormat('en-US').format(value);
-  const labelWidth = Math.max(54, Array.from(label).length * 9 + 20);
-  const totalWidth = Math.max(35, total.length * 8 + 18);
-  const width = labelWidth + totalWidth;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="24" role="img">
+  const labelWidth = Array.from(label).reduce((width, character) => {
+    if (/[ilI1 ._/-]/.test(character)) return width + 4;
+    return width + (/[\x20-\x7e]/.test(character) && !/[mMwW&]/.test(character) ? 8 : 13);
+  }, 0);
+  const divider = Math.max(88, 48 + labelWidth);
+  const width = divider + Math.max(42, total.length * 9 + 20);
+  const appearance = theme === 'dark' || theme === 'light' ? theme : 'auto';
+  const lightPalette = '--surface:#f5faf7;--border:#718d81;--chip:#dcefe5;--mark:#24604a;--label:#3e574d;--value:#143630';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="32" viewBox="0 0 ${width} 32" class="${appearance}" role="img">
 <title>${safeLabel}: ${total}</title>
-<rect width="${width}" height="24" rx="5" fill="#143630"/>
-<path d="M${labelWidth} 0H${width - 5}q5 0 5 5v14q0 5-5 5H${labelWidth}z" fill="#bcead3"/>
-<g font-family="system-ui,sans-serif" font-size="12" font-weight="600" text-anchor="middle">
-<text x="${labelWidth / 2}" y="16" fill="#fff">${safeLabel}</text>
-<text x="${labelWidth + totalWidth / 2}" y="16" fill="#143630">${total}</text>
+<style>
+svg { --surface:#143630;--border:#638778;--chip:#265347;--mark:#c8f3de;--label:#dbebe3;--value:#f8fffb }
+svg.light { ${lightPalette} }
+@media (prefers-color-scheme: dark) { svg.auto { ${lightPalette} } }
+.frame { fill: var(--surface); stroke: var(--border) }
+.chip { fill: var(--chip) }
+.mark { stroke: var(--mark) }
+.divider { stroke: var(--border) }
+.label { fill: var(--label) }
+.value { fill: var(--value); font-variant-numeric: tabular-nums }
+</style>
+<rect class="frame" x=".5" y=".5" width="${width - 1}" height="31" rx="11"/>
+<rect class="chip" x="7" y="6" width="20" height="20" rx="6"/>
+<path class="mark" d="M16 14v20m8-20v20m8-20v20M12 30l24-12" transform="translate(7 6) scale(.416667)" fill="none" stroke-width="2.7" stroke-linecap="round"/>
+<path class="divider" d="M${divider + .5} 9v14"/>
+<g font-family="system-ui,sans-serif">
+<text class="label" x="35" y="20" font-size="12" font-weight="500">${safeLabel}</text>
+<text class="value" x="${width - 11}" y="21" font-size="14" font-weight="650" text-anchor="end">${total}</text>
 </g></svg>`;
   const headers = new Headers({
     ...responseHeaders,
     'cache-control': 'no-cache, no-store, max-age=0, must-revalidate',
     'content-type': 'image/svg+xml; charset=utf-8',
-    'content-security-policy': "default-src 'none'; sandbox",
+    'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox",
   });
   if (recorded !== undefined) headers.set('x-countcove-recorded', recorded ? '1' : '0');
   return new Response(svg, { headers });
