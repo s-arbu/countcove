@@ -1,0 +1,27 @@
+{
+  "name": "countcove",
+  "version": "0.1.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^24.22.0 || ^26.12.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "node scripts/deploy.mjs",
+    "check": "tsc && node --test",
+    "db:local": "cf d1 migrations apply 9fb22697-77a1-4a14-9f47-a181bfdf013e --local",
+    "counter": "node scripts/counter.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0",
+    "@types/node": "24.19.5",
+    "cf": "1.1.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  },
+  "packageManager": "bun@1.4.5"
+}

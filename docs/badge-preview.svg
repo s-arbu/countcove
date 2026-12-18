@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="195" height="24" role="img">
+<title>Profile views: 1,284</title>
+<rect width="195" height="24" rx="5" fill="#143630"/>
+<path d="M137 0H190q5 0 5 5v14q0 5-5 5H137z" fill="#bcead3"/>
+<g font-family="system-ui,sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+<text x="68.5" y="16" fill="#fff">Profile views</text>
+<text x="166" y="16" fill="#143630">1,284</text>
+</g></svg>

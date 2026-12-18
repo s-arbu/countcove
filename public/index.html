@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Counters for GitHub profile badges, portfolio visits, and button clicks.">
+  <meta name="theme-color" content="#eef5ef">
+  <title>CountCove — Counters for the things you build</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/demo.js" type="module"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="wordmark" href="/"><img src="/mark.svg" alt="" width="34" height="34">CountCove</a>
+    <nav aria-label="Main"><a href="#integrate">Integrate</a><a href="https://github.com/s-arbu/countcove">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="shell hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">COUNTER API</p>
+        <h1 id="headline">Count what<br class="desktop-break"> gets clicked<span>.</span></h1>
+        <p class="intro">Add a visitor badge to your GitHub profile or track a button on your portfolio. A small API with a free self-hosting option.</p>
+        <div class="actions"><a class="button primary" href="#integrate">See integrations <span aria-hidden="true">↓</span></a><a href="https://github.com/s-arbu/countcove/blob/main/docs/SETUP.md#deploy-on-workers-free">Self-host ↗</a></div>
+      </div>
+      <div class="demo">
+        <p class="demo-top"><span class="dot"></span> INTERACTIVE DEMO</p>
+        <div class="demo-total" aria-live="polite">
+          <output id="total" for="increment">0</output>
+          <span>button clicks</span>
+        </div>
+        <div class="demo-bottom"><button id="increment" type="button" disabled>Count a click <span aria-hidden="true">+</span></button><span>Runs in this tab</span></div>
+      </div>
+    </section>
+    <section class="shell integrations" id="integrate" aria-labelledby="integrations-title">
+      <div class="section-title"><h2 id="integrations-title">Integration examples</h2><a href="https://github.com/s-arbu/countcove/blob/main/docs/SETUP.md#api-reference">API reference ↗</a></div>
+      <div class="examples">
+        <article>
+          <span class="tag">MARKDOWN</span>
+          <h3>GitHub visitor badge</h3>
+          <p>Paste a tracking badge URL into your profile README. It counts image fetches, which GitHub may cache.</p>
+          <pre><code>![Profile views](BADGE_URL)</code></pre>
+        </article>
+        <article>
+          <span class="tag">JAVASCRIPT</span>
+          <h3>Portfolio events</h3>
+          <p>Send an event when a page loads or someone clicks a button. Configure the site origin when you create the counter.</p>
+          <pre><code>await fetch(EVENT_URL, {
+  method: 'POST',
+  headers: { Authorization: 'Bearer ' + WRITE_KEY }
+});</code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <span>CountCove</span>
+    <span>PolyForm Noncommercial 1.0.0</span>
+  </footer>
+</body>
+</html>
